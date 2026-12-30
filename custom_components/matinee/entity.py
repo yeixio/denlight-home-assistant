@@ -15,7 +15,7 @@ def server_device(hub: MatineeHub) -> DeviceInfo:
     return DeviceInfo(
         identifiers={(DOMAIN, hub.entry.entry_id)},
         name=hub.name,
-        manufacturer="Matinee",
+        manufacturer="Lusoria",
         model="Media server",
         sw_version=hub.server.get("version"),
         configuration_url=hub.api.url,

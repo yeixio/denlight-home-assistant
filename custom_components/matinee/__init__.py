@@ -1,4 +1,4 @@
-"""Matinee for Home Assistant: see what's playing on every Matinee player,
+"""Lusoria for Home Assistant: see what's playing on every Lusoria player,
 control it, and automate around it."""
 
 from __future__ import annotations
@@ -46,7 +46,7 @@ async def async_setup_entry(hass: HomeAssistant, entry: MatineeConfigEntry) -> b
     except MatineeAuthError as err:
         raise ConfigEntryAuthFailed from err
     except MatineeError as err:
-        raise ConfigEntryNotReady(f"Can't reach Matinee at {api.url}: {err}") from err
+        raise ConfigEntryNotReady(f"Can't reach Lusoria at {api.url}: {err}") from err
     if not me.get("isAdmin"):
         raise ConfigEntryAuthFailed("Home Assistant needs to be signed in with an admin account")
 

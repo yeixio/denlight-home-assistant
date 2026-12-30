@@ -3,8 +3,8 @@
     "flow_title": "{name}",
     "step": {
       "user": {
-        "title": "Connect to Matinee",
-        "description": "Home Assistant looks for Matinee on your home network by itself. If it didn't find yours, type the address you open Matinee at.",
+        "title": "Connect to Lusoria",
+        "description": "Home Assistant looks for Lusoria on your home network by itself. If it didn't find yours, type the address you open Lusoria at.",
         "data": {
           "url": "Address"
         },
@@ -13,12 +13,12 @@
         }
       },
       "confirm": {
-        "title": "Matinee found",
-        "description": "Connect Home Assistant to {name} at {url}? Next you'll approve it with a code, like the Matinee apps."
+        "title": "Lusoria found",
+        "description": "Connect Home Assistant to {name} at {url}? Next you'll approve it with a code, like the Lusoria apps."
       },
       "reauth_confirm": {
-        "title": "Sign in to Matinee again",
-        "description": "Home Assistant was signed out of Matinee at {url}. Sign it in again with a code."
+        "title": "Sign in to Lusoria again",
+        "description": "Home Assistant was signed out of Lusoria at {url}. Sign it in again with a code."
       },
       "expired": {
         "title": "The code expired",
@@ -26,21 +26,21 @@
       }
     },
     "progress": {
-      "approve": "On a phone or computer signed in to Matinee as an admin, open [{url}]({link}) and enter the code **{code}**. Home Assistant carries on by itself once you approve it."
+      "approve": "On a phone or computer signed in to Lusoria as an admin, open [{url}]({link}) and enter the code **{code}**. Home Assistant carries on by itself once you approve it."
     },
     "abort": {
-      "already_configured": "This Matinee server is already set up.",
-      "already_in_progress": "This Matinee server is already being set up.",
-      "cannot_connect": "Couldn't reach Matinee. Check the address, and that Home Assistant and Matinee are on the same network.",
-      "declined": "Someone declined the sign-in on the Matinee server.",
-      "not_admin": "That account isn't a Matinee admin. Approve the code while signed in as an admin, so Home Assistant can see and control every player.",
-      "not_matinee": "That isn't a Matinee server.",
+      "already_configured": "This Lusoria server is already set up.",
+      "already_in_progress": "This Lusoria server is already being set up.",
+      "cannot_connect": "Couldn't reach Lusoria. Check the address, and that Home Assistant and Lusoria are on the same network.",
+      "declined": "Someone declined the sign-in on the Lusoria server.",
+      "not_admin": "That account isn't a Lusoria admin. Approve the code while signed in as an admin, so Home Assistant can see and control every player.",
+      "not_matinee": "That isn't a Lusoria server.",
       "reauth_successful": "Signed in again.",
-      "too_old": "This Matinee server is too old for Home Assistant. Update Matinee, then try again."
+      "too_old": "This Lusoria server is too old for Home Assistant. Update Lusoria, then try again."
     },
     "error": {
-      "cannot_connect": "Couldn't reach Matinee at that address.",
-      "too_old": "This Matinee server is too old for Home Assistant. Update Matinee, then try again."
+      "cannot_connect": "Couldn't reach Lusoria at that address.",
+      "too_old": "This Lusoria server is too old for Home Assistant. Update Lusoria, then try again."
     }
   },
   "entity": {

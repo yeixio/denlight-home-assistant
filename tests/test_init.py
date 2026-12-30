@@ -83,9 +83,9 @@ async def test_players_and_sensors(hass: HomeAssistant, matinee) -> None:
     assert features & MediaPlayerEntityFeature.PLAY_MEDIA
     assert not features & MediaPlayerEntityFeature.VOLUME_SET
 
-    assert hass.states.get("sensor.living_room_matinee_movies").state == "812"
-    assert hass.states.get("sensor.living_room_matinee_tv").state == "64"
-    assert hass.states.get("sensor.living_room_matinee_watching_now").state == "0"
+    assert hass.states.get("sensor.living_room_lusoria_movies").state == "812"
+    assert hass.states.get("sensor.living_room_lusoria_tv").state == "64"
+    assert hass.states.get("sensor.living_room_lusoria_watching_now").state == "0"
 
     events = async_capture_events(hass, EVENT)
     matinee.push("playback.started", {"item": playing()["playing"]["item"], "user": {"name": "Mike"}, "client": playing(), "positionMs": 60_000})
@@ -95,7 +95,7 @@ async def test_players_and_sensors(hass: HomeAssistant, matinee) -> None:
     assert state.attributes["media_title"] == "Big"
     assert state.attributes["media_duration"] == 6240
     assert state.attributes["media_position"] == 60
-    assert hass.states.get("sensor.living_room_matinee_watching_now").state == "1"
+    assert hass.states.get("sensor.living_room_lusoria_watching_now").state == "1"
     assert events[0].data == {
         "type": "playback_started",
         "item_id": 7,
@@ -107,7 +107,7 @@ async def test_players_and_sensors(hass: HomeAssistant, matinee) -> None:
         "client_name": "Living room TV",
         "position": 60,
     }
-    activity = hass.states.get("event.living_room_matinee_activity")
+    activity = hass.states.get("event.living_room_lusoria_activity")
     assert activity.attributes["event_type"] == "playback_started"
 
     matinee.push("client.updated", {"client": playing(paused=True)})
@@ -125,7 +125,7 @@ async def test_players_and_sensors(hass: HomeAssistant, matinee) -> None:
 
     matinee.push("item.added", {"item": {"id": 9, "kind": "episode", "title": "Half Loop", "showTitle": "Severance"}, "library": {"id": 2, "name": "TV"}})
     await settle(hass)
-    assert hass.states.get("sensor.living_room_matinee_latest_addition").state == "Severance: Half Loop"
+    assert hass.states.get("sensor.living_room_lusoria_latest_addition").state == "Severance: Half Loop"
 
 
 async def test_control(hass: HomeAssistant, matinee) -> None:
@@ -155,7 +155,7 @@ async def test_control(hass: HomeAssistant, matinee) -> None:
         ("tv-1234567", {"type": "sleep", "minutes": 30}),
     ]
 
-    await hass.services.async_call("button", "press", {ATTR_ENTITY_ID: "button.living_room_matinee_scan_libraries"}, blocking=True)
+    await hass.services.async_call("button", "press", {ATTR_ENTITY_ID: "button.living_room_lusoria_scan_libraries"}, blocking=True)
     assert matinee.scanned == [1, 2]
 
 

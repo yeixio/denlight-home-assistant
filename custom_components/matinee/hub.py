@@ -1,4 +1,4 @@
-"""Keeps Home Assistant in step with a Matinee server.
+"""Keeps Home Assistant in step with a Lusoria server.
 
 The server's live feed (GET /api/v1/events) says when a player appears,
 changes or goes away, and when anything plays, pauses, stops or gets added,
@@ -36,7 +36,7 @@ MAX_BACKOFF = 60
 
 
 class MatineeHub:
-    """One Matinee server's live state."""
+    """One Lusoria server's live state."""
 
     def __init__(self, hass: HomeAssistant, entry: ConfigEntry, api: MatineeApi, server: dict[str, Any]) -> None:
         self.hass = hass
@@ -52,7 +52,7 @@ class MatineeHub:
 
     @property
     def name(self) -> str:
-        return self.server.get("name") or "Matinee"
+        return self.server.get("name") or "Lusoria"
 
     def _signal(self, template: str) -> str:
         return template.format(entry_id=self.entry.entry_id)
@@ -85,7 +85,7 @@ class MatineeHub:
             self.entry.async_start_reauth(self.hass)
             return
         except MatineeError as err:
-            _LOGGER.debug("Couldn't refresh Matinee libraries: %s", err)
+            _LOGGER.debug("Couldn't refresh Lusoria libraries: %s", err)
             return
         async_dispatcher_send(self.hass, self._signal(SIGNAL_LIBRARIES))
 
@@ -117,7 +117,7 @@ class MatineeHub:
                 self.entry.async_start_reauth(self.hass)
                 return
             except MatineeError as err:
-                _LOGGER.debug("Matinee feed dropped: %s", err)
+                _LOGGER.debug("Lusoria feed dropped: %s", err)
             self._set_connected(False)
             await asyncio.sleep(backoff)
             backoff = min(backoff * 2, MAX_BACKOFF)
