@@ -1,4 +1,4 @@
-"""Browsing Lusoria's libraries from Home Assistant's media browser."""
+"""Browsing Denlight's libraries from Home Assistant's media browser."""
 
 from __future__ import annotations
 

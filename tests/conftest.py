@@ -1,4 +1,4 @@
-"""A pretend Lusoria server for the tests, speaking the parts of the API the
+"""A pretend Denlight server for the tests, speaking the parts of the API the
 integration uses (see internal/api/openapi.yaml in yeixio/matinee)."""
 
 from __future__ import annotations
@@ -24,7 +24,7 @@ class FakeMatinee:
     def __init__(self) -> None:
         self.url = ""
         self.uuid = "0f8fad5b-d9cb-469f-a165-70867728950e"
-        self.name = "Living Room Lusoria"
+        self.name = "Living Room Denlight"
         self.admin = True
         self.approved = False
         self.declined = False

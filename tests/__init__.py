@@ -1,1 +1,1 @@
-"""Tests for the Lusoria integration."""
+"""Tests for the Denlight integration."""

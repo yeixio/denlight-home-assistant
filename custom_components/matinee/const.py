@@ -1,4 +1,4 @@
-"""Constants for the Lusoria integration."""
+"""Constants for the Denlight integration."""
 
 DOMAIN = "matinee"
 

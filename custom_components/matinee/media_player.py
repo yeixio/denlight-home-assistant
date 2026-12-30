@@ -1,4 +1,4 @@
-"""A media player for every Lusoria player: the web player in a browser, the
+"""A media player for every Denlight player: the web player in a browser, the
 phone and tablet apps, and the TV apps."""
 
 from __future__ import annotations
@@ -70,7 +70,7 @@ async def async_setup_entry(
 
 
 class MatineeClientPlayer(MediaPlayerEntity):
-    """One Lusoria player, as Home Assistant sees it."""
+    """One Denlight player, as Home Assistant sees it."""
 
     _attr_has_entity_name = True
     _attr_name = None
@@ -83,8 +83,8 @@ class MatineeClientPlayer(MediaPlayerEntity):
         self._attr_unique_id = f"{hub.entry.unique_id or hub.entry.entry_id}_{client_id}"
         self._attr_device_info = DeviceInfo(
             identifiers={(DOMAIN, f"client:{client_id}")},
-            name=self._client.get("name") or "Lusoria player",
-            manufacturer="Lusoria",
+            name=self._client.get("name") or "Denlight player",
+            manufacturer="Denlight",
             model=PLATFORM_NAMES.get(self._client.get("platform", ""), self._client.get("app") or "Player"),
             sw_version=self._client.get("version") or None,
             via_device=(DOMAIN, hub.entry.entry_id),
@@ -299,7 +299,7 @@ class MatineeClientPlayer(MediaPlayerEntity):
         try:
             results = await self.hub.api.search(title)
         except MatineeError as err:
-            raise HomeAssistantError(f"Couldn't search Lusoria: {err}") from err
+            raise HomeAssistantError(f"Couldn't search Denlight: {err}") from err
         kinds = {
             MediaType.MOVIE: {"movie"},
             MediaType.TVSHOW: {"show"},

@@ -1,4 +1,4 @@
-"""Setting up Lusoria: find the server, then approve Home Assistant on it
+"""Setting up Denlight: find the server, then approve Home Assistant on it
 with a code, the way the apps sign in. No API keys or passwords."""
 
 from __future__ import annotations
@@ -43,13 +43,13 @@ def normalize_url(text: str) -> str:
 
 
 class MatineeConfigFlow(ConfigFlow, domain=DOMAIN):
-    """Find a Lusoria server and sign Home Assistant in to it."""
+    """Find a Denlight server and sign Home Assistant in to it."""
 
     VERSION = 1
 
     def __init__(self) -> None:
         self._url = ""
-        self._name = "Lusoria"
+        self._name = "Denlight"
         self._code: DeviceCode | None = None
         self._task: asyncio.Task[str] | None = None
         self._token = ""
@@ -62,7 +62,7 @@ class MatineeConfigFlow(ConfigFlow, domain=DOMAIN):
         """Ask the server who it is, and make sure it isn't set up already."""
         info = await self._api().server()
         await self._api().check_supported()
-        self._name = info.get("name") or "Lusoria"
+        self._name = info.get("name") or "Denlight"
         if self.source != SOURCE_REAUTH:
             await self.async_set_unique_id(info.get("uuid") or self._url)
             self._abort_if_unique_id_configured(updates={CONF_URL: self._url})
@@ -70,7 +70,7 @@ class MatineeConfigFlow(ConfigFlow, domain=DOMAIN):
     async def async_step_zeroconf(self, discovery_info: ZeroconfServiceInfo) -> ConfigFlowResult:
         """The server announced itself on the home network."""
         props = discovery_info.properties
-        if props.get("product") not in ("matinee", "lusoria"):
+        if props.get("product") not in ("matinee", "denlight"):
             return self.async_abort(reason="not_matinee")
         if props.get("id"):
             await self.async_set_unique_id(props["id"])

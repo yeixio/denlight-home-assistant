@@ -1,4 +1,4 @@
-"""A small client for the Lusoria server's API (/api/v1).
+"""A small client for the Denlight server's API (/api/v1).
 
 The server documents every route in internal/api/openapi.yaml.
 """
@@ -22,7 +22,7 @@ class MatineeError(Exception):
 
 
 class MatineeAuthError(MatineeError):
-    """The sign-in is no longer valid (signed out from Lusoria, or removed)."""
+    """The sign-in is no longer valid (signed out from Denlight, or removed)."""
 
 
 class MatineeTooOld(MatineeError):
@@ -50,7 +50,7 @@ class DeviceCode:
 
 
 class MatineeApi:
-    """Talks to one Lusoria server."""
+    """Talks to one Denlight server."""
 
     def __init__(self, session: aiohttp.ClientSession, url: str, token: str | None = None) -> None:
         self.session = session
@@ -89,8 +89,8 @@ class MatineeApi:
     async def server(self) -> dict[str, Any]:
         """What the server is: product, version, name."""
         info = await self._request("GET", "/server")
-        if info.get("product") not in ("matinee", "lusoria"):
-            raise MatineeError("not a Lusoria server")
+        if info.get("product") not in ("matinee", "denlight"):
+            raise MatineeError("not a Denlight server")
         return info
 
     async def check_supported(self) -> None:
@@ -99,7 +99,7 @@ class MatineeApi:
         try:
             async with self.session.get(f"{self.url}/api/v1/clients", timeout=aiohttp.ClientTimeout(total=15)) as res:
                 if res.status == 404:
-                    raise MatineeTooOld("update Lusoria to use it with Home Assistant")
+                    raise MatineeTooOld("update Denlight to use it with Home Assistant")
         except (TimeoutError, aiohttp.ClientError) as err:
             raise MatineeError(str(err)) from err
 
