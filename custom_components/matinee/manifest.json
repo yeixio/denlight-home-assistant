@@ -1,9 +1,9 @@
 {
   "domain": "matinee",
-  "name": "Matinee",
+  "name": "Denlight",
   "codeowners": ["@gopherstein"],
   "config_flow": true,
-  "documentation": "https://matinee.yeix.io/docs/server/home-assistant/",
+  "documentation": "https://denlight.yeix.io/docs/server/home-assistant/",
   "integration_type": "hub",
   "iot_class": "local_push",
   "issue_tracker": "https://github.com/yeixio/matinee-home-assistant/issues",

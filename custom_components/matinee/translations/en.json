@@ -3,8 +3,8 @@
     "flow_title": "{name}",
     "step": {
       "user": {
-        "title": "Connect to Matinee",
-        "description": "Home Assistant looks for Matinee on your home network by itself. If it didn't find yours, type the address you open Matinee at.",
+        "title": "Connect to Denlight",
+        "description": "Home Assistant looks for Denlight on your home network by itself. If it didn't find yours, type the address you open Denlight at.",
         "data": {
           "url": "Address"
         },
@@ -13,12 +13,12 @@
         }
       },
       "confirm": {
-        "title": "Matinee found",
-        "description": "Connect Home Assistant to {name} at {url}? Next you'll approve it with a code, like the Matinee apps."
+        "title": "Denlight found",
+        "description": "Connect Home Assistant to {name} at {url}? Next you'll approve it with a code, like the Denlight apps."
       },
       "reauth_confirm": {
-        "title": "Sign in to Matinee again",
-        "description": "Home Assistant was signed out of Matinee at {url}. Sign it in again with a code."
+        "title": "Sign in to Denlight again",
+        "description": "Home Assistant was signed out of Denlight at {url}. Sign it in again with a code."
       },
       "expired": {
         "title": "The code expired",
@@ -26,21 +26,21 @@
       }
     },
     "progress": {
-      "approve": "On a phone or computer signed in to Matinee as an admin, open [{url}]({link}) and enter the code **{code}**. Home Assistant carries on by itself once you approve it."
+      "approve": "On a phone or computer signed in to Denlight as an admin, open [{url}]({link}) and enter the code **{code}**. Home Assistant carries on by itself once you approve it."
     },
     "abort": {
-      "already_configured": "This Matinee server is already set up.",
-      "already_in_progress": "This Matinee server is already being set up.",
-      "cannot_connect": "Couldn't reach Matinee. Check the address, and that Home Assistant and Matinee are on the same network.",
-      "declined": "Someone declined the sign-in on the Matinee server.",
-      "not_admin": "That account isn't a Matinee admin. Approve the code while signed in as an admin, so Home Assistant can see and control every player.",
-      "not_matinee": "That isn't a Matinee server.",
+      "already_configured": "This Denlight server is already set up.",
+      "already_in_progress": "This Denlight server is already being set up.",
+      "cannot_connect": "Couldn't reach Denlight. Check the address, and that Home Assistant and Denlight are on the same network.",
+      "declined": "Someone declined the sign-in on the Denlight server.",
+      "not_admin": "That account isn't a Denlight admin. Approve the code while signed in as an admin, so Home Assistant can see and control every player.",
+      "not_matinee": "That isn't a Denlight server.",
       "reauth_successful": "Signed in again.",
-      "too_old": "This Matinee server is too old for Home Assistant. Update Matinee, then try again."
+      "too_old": "This Denlight server is too old for Home Assistant. Update Denlight, then try again."
     },
     "error": {
-      "cannot_connect": "Couldn't reach Matinee at that address.",
-      "too_old": "This Matinee server is too old for Home Assistant. Update Matinee, then try again."
+      "cannot_connect": "Couldn't reach Denlight at that address.",
+      "too_old": "This Denlight server is too old for Home Assistant. Update Denlight, then try again."
     }
   },
   "entity": {

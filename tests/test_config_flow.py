@@ -49,7 +49,7 @@ async def test_typed_address(hass: HomeAssistant, matinee) -> None:
 
     result = await approve(hass, matinee, result["flow_id"])
     assert result["type"] == FlowResultType.CREATE_ENTRY
-    assert result["title"] == "Living Room Matinee"
+    assert result["title"] == "Living Room Denlight"
     assert result["data"] == {CONF_URL: matinee.url, CONF_TOKEN: TOKEN}
     assert result["result"].unique_id == matinee.uuid
 
@@ -60,7 +60,7 @@ async def test_found_on_network(hass: HomeAssistant, matinee) -> None:
         ip_address=ip_address("127.0.0.1"),
         ip_addresses=[ip_address("127.0.0.1")],
         hostname="matinee.local.",
-        name="Living Room Matinee._matinee._tcp.local.",
+        name="Living Room Denlight._matinee._tcp.local.",
         port=port,
         type="_matinee._tcp.local.",
         properties={"product": "matinee", "version": "0.2.0", "home": "1", "id": matinee.uuid},

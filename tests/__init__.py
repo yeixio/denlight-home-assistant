@@ -1,1 +1,1 @@
-"""Tests for the Matinee integration."""
+"""Tests for the Denlight integration."""
